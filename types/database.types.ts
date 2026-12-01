@@ -1,6 +1,5 @@
 // types/database.types.ts
-// AUTO-GENERATED: chạy `npm run types:supabase` để update
-// Đây là template – thay bằng output thực từ: supabase gen types typescript --local
+// AUTO-GENERATED compatible with @supabase/supabase-js v2.45+
 
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
@@ -21,8 +20,33 @@ export interface Database {
           last_active_at: string | null;
           created_at: string | null;
         };
-        Insert: Omit<Database['public']['Tables']['profiles']['Row'], 'created_at'>;
-        Update: Partial<Database['public']['Tables']['profiles']['Insert']>;
+        Insert: {
+          id: string;
+          username?: string | null;
+          avatar_url?: string | null;
+          target_lang?: string;
+          native_lang?: string;
+          daily_goal?: number;
+          current_streak?: number;
+          longest_streak?: number;
+          total_exp?: number;
+          last_active_at?: string | null;
+          created_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          username?: string | null;
+          avatar_url?: string | null;
+          target_lang?: string;
+          native_lang?: string;
+          daily_goal?: number;
+          current_streak?: number;
+          longest_streak?: number;
+          total_exp?: number;
+          last_active_at?: string | null;
+          created_at?: string | null;
+        };
+        Relationships: [];
       };
       vocabulary_items: {
         Row: {
@@ -40,8 +64,37 @@ export interface Database {
           lang: string;
           created_at: string | null;
         };
-        Insert: Omit<Database['public']['Tables']['vocabulary_items']['Row'], 'id' | 'created_at'>;
-        Update: Partial<Database['public']['Tables']['vocabulary_items']['Insert']>;
+        Insert: {
+          id?: string;
+          word: string;
+          reading?: string | null;
+          meaning_vi: string;
+          meaning_en?: string | null;
+          example_sentence?: string | null;
+          example_translation?: string | null;
+          audio_url?: string | null;
+          image_url?: string | null;
+          jlpt_level?: 'N5' | 'N4' | 'N3' | 'N2' | 'N1' | null;
+          tags?: string[] | null;
+          lang?: string;
+          created_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          word?: string;
+          reading?: string | null;
+          meaning_vi?: string;
+          meaning_en?: string | null;
+          example_sentence?: string | null;
+          example_translation?: string | null;
+          audio_url?: string | null;
+          image_url?: string | null;
+          jlpt_level?: 'N5' | 'N4' | 'N3' | 'N2' | 'N1' | null;
+          tags?: string[] | null;
+          lang?: string;
+          created_at?: string | null;
+        };
+        Relationships: [];
       };
       user_vocabulary: {
         Row: {
@@ -58,8 +111,43 @@ export interface Database {
           is_mastered: boolean;
           added_at: string | null;
         };
-        Insert: Omit<Database['public']['Tables']['user_vocabulary']['Row'], 'id' | 'added_at'>;
-        Update: Partial<Database['public']['Tables']['user_vocabulary']['Insert']>;
+        Insert: {
+          id?: string;
+          user_id: string;
+          vocab_id: string;
+          ease_factor?: number;
+          interval_days?: number;
+          repetitions?: number;
+          next_review_at?: string;
+          last_reviewed_at?: string | null;
+          correct_count?: number;
+          wrong_count?: number;
+          is_mastered?: boolean;
+          added_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          vocab_id?: string;
+          ease_factor?: number;
+          interval_days?: number;
+          repetitions?: number;
+          next_review_at?: string;
+          last_reviewed_at?: string | null;
+          correct_count?: number;
+          wrong_count?: number;
+          is_mastered?: boolean;
+          added_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'user_vocabulary_vocab_id_fkey';
+            columns: ['vocab_id'];
+            isOneToOne: false;
+            referencedRelation: 'vocabulary_items';
+            referencedColumns: ['id'];
+          }
+        ];
       };
       grammar_lessons: {
         Row: {
@@ -72,8 +160,27 @@ export interface Database {
           order_index: number;
           created_at: string | null;
         };
-        Insert: Omit<Database['public']['Tables']['grammar_lessons']['Row'], 'id' | 'created_at'>;
-        Update: Partial<Database['public']['Tables']['grammar_lessons']['Insert']>;
+        Insert: {
+          id?: string;
+          title: string;
+          slug: string;
+          level?: string | null;
+          content_mdx: string;
+          lang?: string;
+          order_index?: number;
+          created_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          title?: string;
+          slug?: string;
+          level?: string | null;
+          content_mdx?: string;
+          lang?: string;
+          order_index?: number;
+          created_at?: string | null;
+        };
+        Relationships: [];
       };
       grammar_quizzes: {
         Row: {
@@ -85,8 +192,25 @@ export interface Database {
           explanation: string | null;
           created_at: string | null;
         };
-        Insert: Omit<Database['public']['Tables']['grammar_quizzes']['Row'], 'id' | 'created_at'>;
-        Update: Partial<Database['public']['Tables']['grammar_quizzes']['Insert']>;
+        Insert: {
+          id?: string;
+          lesson_id?: string | null;
+          question: string;
+          options: Json;
+          correct_idx: number;
+          explanation?: string | null;
+          created_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          lesson_id?: string | null;
+          question?: string;
+          options?: Json;
+          correct_idx?: number;
+          explanation?: string | null;
+          created_at?: string | null;
+        };
+        Relationships: [];
       };
       listening_lessons: {
         Row: {
@@ -101,8 +225,31 @@ export interface Database {
           thumbnail_url: string | null;
           created_at: string | null;
         };
-        Insert: Omit<Database['public']['Tables']['listening_lessons']['Row'], 'id' | 'created_at'>;
-        Update: Partial<Database['public']['Tables']['listening_lessons']['Insert']>;
+        Insert: {
+          id?: string;
+          title: string;
+          description?: string | null;
+          audio_url: string;
+          duration_s?: number | null;
+          level?: string | null;
+          lang?: string;
+          subtitles?: Json | null;
+          thumbnail_url?: string | null;
+          created_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          title?: string;
+          description?: string | null;
+          audio_url?: string;
+          duration_s?: number | null;
+          level?: string | null;
+          lang?: string;
+          subtitles?: Json | null;
+          thumbnail_url?: string | null;
+          created_at?: string | null;
+        };
+        Relationships: [];
       };
       reading_articles: {
         Row: {
@@ -116,8 +263,29 @@ export interface Database {
           reading_time_min: number | null;
           created_at: string | null;
         };
-        Insert: Omit<Database['public']['Tables']['reading_articles']['Row'], 'id' | 'created_at'>;
-        Update: Partial<Database['public']['Tables']['reading_articles']['Insert']>;
+        Insert: {
+          id?: string;
+          title: string;
+          slug: string;
+          content: string;
+          level?: string | null;
+          lang?: string;
+          tags?: string[] | null;
+          reading_time_min?: number | null;
+          created_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          title?: string;
+          slug?: string;
+          content?: string;
+          level?: string | null;
+          lang?: string;
+          tags?: string[] | null;
+          reading_time_min?: number | null;
+          created_at?: string | null;
+        };
+        Relationships: [];
       };
       daily_activity: {
         Row: {
@@ -129,8 +297,25 @@ export interface Database {
           exp_earned: number;
           lessons_done: number;
         };
-        Insert: Omit<Database['public']['Tables']['daily_activity']['Row'], 'id'>;
-        Update: Partial<Database['public']['Tables']['daily_activity']['Insert']>;
+        Insert: {
+          id?: string;
+          user_id: string;
+          activity_date?: string;
+          words_reviewed?: number;
+          words_learned?: number;
+          exp_earned?: number;
+          lessons_done?: number;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          activity_date?: string;
+          words_reviewed?: number;
+          words_learned?: number;
+          exp_earned?: number;
+          lessons_done?: number;
+        };
+        Relationships: [];
       };
       badges: {
         Row: {
@@ -142,8 +327,25 @@ export interface Database {
           icon_url: string | null;
           exp_reward: number;
         };
-        Insert: Omit<Database['public']['Tables']['badges']['Row'], 'id'>;
-        Update: Partial<Database['public']['Tables']['badges']['Insert']>;
+        Insert: {
+          id?: string;
+          key: string;
+          name_vi: string;
+          name_en?: string | null;
+          description?: string | null;
+          icon_url?: string | null;
+          exp_reward?: number;
+        };
+        Update: {
+          id?: string;
+          key?: string;
+          name_vi?: string;
+          name_en?: string | null;
+          description?: string | null;
+          icon_url?: string | null;
+          exp_reward?: number;
+        };
+        Relationships: [];
       };
       user_badges: {
         Row: {
@@ -152,8 +354,27 @@ export interface Database {
           badge_id: string;
           earned_at: string | null;
         };
-        Insert: Omit<Database['public']['Tables']['user_badges']['Row'], 'id'>;
-        Update: Partial<Database['public']['Tables']['user_badges']['Insert']>;
+        Insert: {
+          id?: string;
+          user_id: string;
+          badge_id: string;
+          earned_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          badge_id?: string;
+          earned_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'user_badges_badge_id_fkey';
+            columns: ['badge_id'];
+            isOneToOne: false;
+            referencedRelation: 'badges';
+            referencedColumns: ['id'];
+          }
+        ];
       };
       user_grammar_progress: {
         Row: {
@@ -164,9 +385,27 @@ export interface Database {
           score: number | null;
           completed_at: string | null;
         };
-        Insert: Omit<Database['public']['Tables']['user_grammar_progress']['Row'], 'id'>;
-        Update: Partial<Database['public']['Tables']['user_grammar_progress']['Insert']>;
+        Insert: {
+          id?: string;
+          user_id: string;
+          lesson_id: string;
+          completed?: boolean;
+          score?: number | null;
+          completed_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          lesson_id?: string;
+          completed?: boolean;
+          score?: number | null;
+          completed_at?: string | null;
+        };
+        Relationships: [];
       };
+    };
+    Views: {
+      [_ in never]: never;
     };
     Functions: {
       update_daily_activity: {
@@ -177,8 +416,14 @@ export interface Database {
           p_exp?: number;
           p_lessons?: number;
         };
-        Returns: void;
+        Returns: undefined;
       };
+    };
+    Enums: {
+      [_ in never]: never;
+    };
+    CompositeTypes: {
+      [_ in never]: never;
     };
   };
 }
